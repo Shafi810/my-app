@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+/* 1. Define CSS Variable design tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Mode Palette */
+  --background: #f8fafc;        /* slate-50 */
+  --foreground: #0f172a;        /* slate-900 */
+  --card: #ffffff;              /* pure white */
+  --card-foreground: #0f172a;
+  --border: #e2e8f0;            /* slate-200 */
+  --primary: #0f172a;           /* slate-900 */
+  --primary-foreground: #f8fafc;
+  --muted: #f1f5f9;             /* slate-100 */
+  --muted-foreground: #64748b;   /* slate-500 */
+  --accent: #2563eb;            /* blue-600 */
+  --accent-foreground: #ffffff;
 }
 
-@theme inline {
+.dark {
+  /* Dark Mode Palette */
+  --background: #090d16;        /* rich dark slate */
+  --foreground: #f8fafc;        /* slate-50 */
+  --card: #111827;              /* slate-900 */
+  --card-foreground: #f8fafc;
+  --border: #1e293b;            /* slate-800 */
+  --primary: #f8fafc;           /* slate-50 */
+  --primary-foreground: #0f172a;
+  --muted: #1e293b;             /* slate-800 */
+  --muted-foreground: #94a3b8;   /* slate-400 */
+  --accent: #3b82f6;            /* blue-500 */
+  --accent-foreground: #ffffff;
+}
+
+/* 2. Map tokens to Tailwind CSS utility classes via @theme */
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base resets */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+}
+
+
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rotate-border {
+  to {
+    --border-angle: 360deg;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-rotate-border {
+  animation: rotate-border 4s linear infinite;
 }
